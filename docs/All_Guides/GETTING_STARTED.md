@@ -52,7 +52,7 @@ The interactive examples are in `../examples`. Review the selected example and u
 
 Connecting to MetaRPC production endpoints (`mt4.mrpc.pro:443`) uses an API key:
 
-1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_signup&utm_content=gomt4_en).
 2. **Generate API Key**: In your MetaRPC Portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my), go to **API Keys** to generate and copy your personal API token.
 3. **Configure Connection**: Pass the key to `NewMT4Account` (last argument), set `MRPC_API_KEY`, or put it into `examples/config/config.json` → `ApiKey`.
 

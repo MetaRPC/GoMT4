@@ -7,7 +7,7 @@
 
 📄 **Full Documentation**: [https://metarpc.github.io/GoMT4/](https://metarpc.github.io/GoMT4/)
 
-**Connect to MT4.** [Find the Go MT4 install command and docs](https://mrpc.pro/sdks/go?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt4_en&platform=mt4#mt4). For the REST account summary, scroll up to the example, select **MT4** and use a connected demo terminal. Keep the terminal ID and API key on your server. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt4_en) from Germany and Singapore.
+**Connect to MT4.** [Find the Go MT4 install command and docs](https://mrpc.pro/sdks/go?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt4_en&platform=mt4#mt4). [Preview the Go REST request in LiveCodes](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt4--go%22) without a key. To check a [connected MT4 demo terminal](https://mrpc.pro/tutorials/console/mt4-workflow?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt4_first_read&utm_content=gomt4_en), run the copied example privately. Keep keys out of the browser editor. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=gomt4_en) from Germany and Singapore.
 
 In VS Code, use the [read-only Go snippet](https://github.com/MetaRPC/MetaRPC/tree/main/editor) `mrpc-mt4` to check a connected demo terminal. It prints only the HTTP status.
 
