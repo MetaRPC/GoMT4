@@ -24,13 +24,24 @@ In VS Code, use the [read-only Go snippet](https://github.com/MetaRPC/MetaRPC/tr
 
 ## 📦 Installation
 
-```bash
-# the SDK (MT4Account / MT4Service / MT4Sugar); pulls the generated protobuf package too
-go get github.com/MetaRPC/GoMT4/mt4
+From a project with a `go.mod` file, install the account client. The generated protobuf types come with it as a dependency.
 
-# (the generated protobuf types live in a sibling module)
-go get github.com/MetaRPC/GoMT4/package
+```bash
+go get github.com/MetaRPC/GoMT4/mt4@latest
 ```
+
+If you only need the generated message types, use `go get github.com/MetaRPC/GoMT4/package@latest` instead.
+
+### Check the response shape without a broker login
+
+[Inspect the runnable Go example](mt4/example_orders_test.go) or run this from a checkout of this repository.
+
+```bash
+cd mt4
+go test -run '^ExampleMT4Account_OpenedOrders$' .
+```
+
+MT4 returns one order list. When migrating to MT5, check both pending orders and positions. [Compare six MT4 and MT5 REST responses in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration). The example uses synthetic data and never connects to a terminal.
 
 ---
 

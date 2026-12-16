@@ -3,7 +3,7 @@ module github.com/MetaRPC/GoMT4/mt4
 go 1.23.6
 
 require (
-	github.com/MetaRPC/GoMT4/package v0.0.0
+	github.com/MetaRPC/GoMT4/package v0.0.0-20261216035115-195105421861
 	github.com/google/uuid v1.6.0
 	google.golang.org/grpc v1.74.2
 	google.golang.org/protobuf v1.36.6

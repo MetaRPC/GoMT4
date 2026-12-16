@@ -24,19 +24,27 @@ Also in the box: the **generated API package** `github.com/MetaRPC/GoMT4/package
 
 ## 📦 Installation
 
-The generated API package can be fetched with Go:
+From an application with a `go.mod` file, install the account client. It brings in the generated messages automatically.
 
 ```bash
-go get github.com/MetaRPC/GoMT4/package
+go get github.com/MetaRPC/GoMT4/mt4@latest
 ```
 
-The three-layer SDK lives in the `mt4` module; the quickest way to see it work is to run the examples from a clone:
+If you only need the generated protobuf types, install `github.com/MetaRPC/GoMT4/package` instead.
+
+### Check the SDK without opening a terminal
+
+In a fresh directory, clone the examples and run the [order-list example](https://github.com/MetaRPC/GoMT4/blob/main/mt4/example_orders_test.go). It reads two sample records in memory.
 
 ```bash
 git clone https://github.com/MetaRPC/GoMT4.git
-cd GoMT4/examples
-go run .            # interactive menu of grouped examples
+cd GoMT4/mt4
+go test -run '^ExampleMT4Account_OpenedOrders$' .
 ```
+
+When moving the parser to MT5, remember that MT5 reports pending orders and open positions separately. [Compare six MT4 and MT5 REST responses in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration).
+
+The interactive examples are in `../examples`. Review the selected example and use a demo account. Connecting a hosted terminal can incur fees.
 
 ---
 
@@ -62,15 +70,20 @@ Every call carries two gRPC metadata headers:
 
 ## 🔌 Minimal Connection Example
 
-Initialize `MT4Account`, connect to your MetaTrader account, and read the balance (run inside a clone, e.g. as a file in `examples/`):
+Use a dedicated demo account. This example reads its balance and equity and attempts to disconnect without requesting terminal deletion. A hosted terminal may incur fees.
+
+Set `MT4_LOGIN`, `MT4_PASSWORD`, `MT4_SERVER` and `MRPC_API_KEY` in the environment from a secure source. Use the broker server name shown in the demo terminal. Save this as `main.go` in your application, then run `go mod tidy` and `go run .`.
 
 ```go
 package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
+	"os"
+	"strconv"
 	"time"
 
 	"github.com/MetaRPC/GoMT4/mt4"
@@ -78,29 +91,43 @@ import (
 )
 
 func main() {
-	user := uint64(12345678)
-	password := "your-password"
-	serverName := "MetaQuotes-Demo" // broker server name as shown in MetaTrader
-	apiKey := "your-api-key"
-
-	// "" = default endpoint mt4.mrpc.pro:443; uuid.Nil = deterministic id from login+password
-	client, err := mt4.NewMT4Account(user, password, "", uuid.Nil, apiKey)
-	if err != nil {
+	if err := readSummary(); err != nil {
 		log.Fatal(err)
 	}
-	defer client.Disconnect(true)
+}
 
+func readSummary() (result error) {
+	user, err := strconv.ParseUint(os.Getenv("MT4_LOGIN"), 10, 64)
+	if err != nil || user == 0 {
+		return fmt.Errorf("set MT4_LOGIN to the demo account number")
+	}
+	password, serverName, apiKey := os.Getenv("MT4_PASSWORD"), os.Getenv("MT4_SERVER"), os.Getenv("MRPC_API_KEY")
+	if password == "" || serverName == "" || apiKey == "" {
+		return fmt.Errorf("set MT4_PASSWORD, MT4_SERVER and MRPC_API_KEY")
+	}
+	client, err := mt4.NewMT4Account(user, password, "", uuid.Nil, apiKey)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if closeErr := client.Disconnect(false); closeErr != nil {
+			result = errors.Join(result, fmt.Errorf("check the terminal in your panel: %w", closeErr))
+		}
+	}()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-
 	if err := client.ConnectByServerName(ctx, serverName, "EURUSD", true, 30); err != nil {
-		log.Fatal(err)
+		return err
 	}
 	summary, err := client.AccountSummary(ctx)
 	if err != nil {
-		log.Fatal(err)
+		return err
+	}
+	if summary == nil {
+		return fmt.Errorf("missing account summary")
 	}
 	fmt.Printf("Balance: %.2f, Equity: %.2f\n", summary.GetAccountBalance(), summary.GetAccountEquity())
+	return nil
 }
 ```
 
