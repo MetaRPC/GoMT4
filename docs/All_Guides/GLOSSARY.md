@@ -43,6 +43,12 @@ An order that triggers when price reaches a level, rather than filling now: **li
 ### Lot / Volume
 Trade size. 1.0 lot = contract size units (100,000 for FX majors). Brokers constrain it with `VolumeMin`, `VolumeMax`, `VolumeStep` — always pass sizes through `MT4Sugar.NormalizeLot`.
 
+#### Example of a volume step
+
+A follower accepts multiples of 0.01 lots. A 0.03-lot order at 1.5× requests 0.045 lots, between 0.04 and 0.05. A 0.04-lot order at the same multiplier requests 0.06 lots. This fits the step. Verify the symbol, contract size, volume bounds and margin separately.
+
+[Check another size](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_step_check&utm_content=gomt4_en_sizing) · [Check a missing trade](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=en&utm_source=github&utm_medium=referral&utm_campaign=copier_step_check&utm_content=gomt4_en_video)
+
 ### Point vs Pip
 A **point** is the smallest price step (`GetPoint()`, e.g. `0.00001` on a 5-digit pair). A **pip** is the conventional unit: `point × 10` on 3/5-digit symbols, else `point`. `MT4Sugar.PipSize` computes it; `PipsToPrice` / `PriceToPips` convert.
 
